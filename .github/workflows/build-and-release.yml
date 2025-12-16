@@ -1,0 +1,119 @@
+# MediScribe.NET ビルド・リリースワークフロー
+
+name: Build and Release
+
+on:
+  push:
+    branches: [master]
+    tags: ['v*']
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+# リリース作成に必要な権限
+permissions:
+  contents: write
+
+env:
+  SOLUTION_FILE: MediScribe.NET.slnx
+  DOTNET_VERSION: '4.8'
+  BUILD_CONFIGURATION: Release
+
+jobs:
+  build:
+    runs-on: windows-latest
+    
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: '8.0.x'  # SDK for building
+
+    - name: Setup MSBuild
+      uses: microsoft/setup-msbuild@v2
+
+    - name: Setup WiX Toolset
+      run: |
+        dotnet tool install --global wix --version 6.0.2
+        wix extension add -g WixToolset.UI.wixext/6.0.2
+        wix extension add -g WixToolset.Util.wixext/6.0.2
+        wix extension add -g WixToolset.NetFx.wixext/6.0.2
+        wix extension add -g WixToolset.Bal.wixext/6.0.2
+
+    - name: Generate Version
+      id: version
+      run: |
+        $now = Get-Date
+        $version = "1.0.$($now.ToString('yyMM')).$($now.ToString('ddHH'))"
+        echo "version=$version" >> $env:GITHUB_OUTPUT
+        Write-Host "Generated version: $version"
+
+    - name: Restore NuGet packages
+      run: dotnet restore MediScribe.NET
+
+    - name: Build Application
+      run: dotnet build MediScribe.NET -c ${{ env.BUILD_CONFIGURATION }} --no-restore
+
+    - name: Build Installer
+      run: dotnet build MediScribe.NET.Installer -c ${{ env.BUILD_CONFIGURATION }}
+
+    - name: Download VC++ Redistributable
+      run: |
+        New-Item -ItemType Directory -Force -Path "MediScribe.NET.Bundle\Dependencies"
+        Invoke-WebRequest -Uri "https://aka.ms/vs/17/release/vc_redist.x64.exe" -OutFile "MediScribe.NET.Bundle\Dependencies\vc_redist.x64.exe"
+
+    - name: Build Bundle
+      run: dotnet build MediScribe.NET.Bundle -c ${{ env.BUILD_CONFIGURATION }}
+
+    - name: Prepare artifacts
+      run: |
+        New-Item -ItemType Directory -Force -Path artifacts
+        # Installer
+        Copy-Item "MediScribe.NET.Installer\bin\x64\Release\ja-JP\MediScribeNETSetup.msi" -Destination "artifacts\"
+        # Bundle
+        Copy-Item "MediScribe.NET.Bundle\bin\Release\MediScribe.NET.Setup.exe" -Destination "artifacts\"
+
+    - name: Upload artifacts
+      uses: actions/upload-artifact@v4
+      with:
+        name: release-artifacts
+        path: artifacts/
+        retention-days: 7
+
+  # リリース作成 (タグプッシュ時)
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    if: startsWith(github.ref, 'refs/tags/v')
+    
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+
+    - name: Download artifacts
+      uses: actions/download-artifact@v4
+      with:
+        name: release-artifacts
+        path: release/
+
+    - name: Create Release
+      uses: softprops/action-gh-release@v2
+      with:
+        name: MediScribe.NET ${{ needs.build.outputs.version }}
+        draft: true
+        body_path: .github/RELEASE_TEMPLATE.md
+        append_body: true
+        generate_release_notes: true
+        files: |
+          release/MediScribeNETSetup.msi
+          release/MediScribe.NET.Setup.exe
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
