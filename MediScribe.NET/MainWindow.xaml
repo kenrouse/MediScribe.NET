@@ -1,0 +1,102 @@
+﻿<Window x:Class="MediScribe.NET.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="MediScribe.NET" Width="1000" Height="600"
+        Icon="Resources/app.ico"
+        PreviewKeyDown="Window_PreviewKeyDown"
+        PreviewKeyUp="Window_PreviewKeyUp">
+    <Grid Name="RootGrid" Margin="10" Background="White">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- 操作バー -->
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,8" Grid.Row="0">
+            <Button Name="音声入力ボタン"
+                    Content="音声入力 (押下中録音)"
+                    Padding="12,8"
+                    IsEnabled="False"
+                    PreviewMouseLeftButtonDown="音声入力ボタン_PreviewMouseLeftButtonDown"
+                    PreviewMouseLeftButtonUp="音声入力ボタン_PreviewMouseLeftButtonUp"/>
+            <!-- 認識結果クリアボタン -->
+            <Button Name="認識結果クリアボタン"
+                    Margin="8,0,0,0"
+                    Padding="12,8"
+                    Content="認識結果クリア"
+                    Click="認識結果クリアボタン_Click"/>
+            <!-- 設定ボタン -->
+            <Button Name="設定ボタン"
+                    Margin="8,0,0,0"
+                    Padding="12,8"
+                    Content="⚙ 設定"
+                    Click="設定ボタン_Click"/>
+            <ComboBox Name="ModelSelectCombo" Width="250" Margin="15,0,0,0"
+                      SelectionChanged="ModelSelectCombo_SelectionChanged"/>
+            <TextBlock Margin="16,0,0,0" VerticalAlignment="Center" Text="モデル:"/>
+            <TextBlock Name="ModelStatusText" VerticalAlignment="Center" Text="未ロード"/>
+        </StackPanel>
+
+        <!-- 波形表示領域 -->
+        <Border Grid.Row="1" Height="80" BorderBrush="#CCC" BorderThickness="1" CornerRadius="4" Margin="0,0,0,8">
+            <Grid Name="WaveformHost" ClipToBounds="True" Background="#EBEBEB">
+                <!-- 波形表示 -->
+                <Polyline Name="WaveformPolyline"
+                          Stroke="DeepSkyBlue"
+                          StrokeThickness="3"
+                          Points="0,40"/>
+            </Grid>
+        </Border>
+
+        <!-- メイン領域: 認識結果 / ログ (修正結果領域削除) -->
+        <Grid Grid.Row="2" Margin="0,0,0,8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="1*"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="4*"/>
+            </Grid.RowDefinitions>
+
+            <!-- 認識結果 -->
+            <GroupBox Header="認識結果" Grid.Column="0" Grid.Row="0" Margin="0,0,8,8">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <TextBox Name="認識結果"
+                             AcceptsReturn="True"
+                             TextWrapping="Wrap"
+                             VerticalScrollBarVisibility="Auto"
+                             BorderThickness="0"
+                             IsReadOnly="True"/>
+                </ScrollViewer>
+            </GroupBox>
+
+            <!-- Splitter -->
+            <GridSplitter Grid.Row="1" HorizontalAlignment="Stretch" Height="5" Background="#DDD" ResizeDirection="Rows" ShowsPreview="True"/>
+
+            <!-- ログ -->
+            <GroupBox Header="ログ" Grid.Column="0" Grid.Row="2" Margin="0,0,0,8">
+                <!-- ScrollViewer を除去し TextBox 直接配置で ScrollToEnd 安定化 -->
+                <TextBox Name="LogText"
+                         AcceptsReturn="True"
+                         TextWrapping="NoWrap"
+                         VerticalScrollBarVisibility="Auto"
+                         BorderThickness="0"
+                         FontFamily="Consolas"
+                         IsReadOnly="True"/>
+            </GroupBox>
+        </Grid>
+
+        <!-- 進捗オーバーレイ -->
+        <Grid Name="ProgressOverlay" Background="#80000000" Visibility="Collapsed">
+            <Border Background="White" CornerRadius="8" Padding="20" HorizontalAlignment="Center" VerticalAlignment="Center" MinWidth="600">
+                <StackPanel>
+                    <TextBlock Name="OverlayMessage" Text="処理中..." FontSize="16" Margin="0,0,0,8"/>
+                    <ProgressBar Name="OverlayProgress" Height="22" Minimum="0" Maximum="100" IsIndeterminate="True"/>
+                    <TextBlock Name="OverlayDetail" Text="" FontSize="12" Margin="0,8,0,0" Foreground="#555" TextWrapping="Wrap"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>
