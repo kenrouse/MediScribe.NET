@@ -1,0 +1,86 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <RootNamespace>MediScribe.NET</RootNamespace>
+    <AssemblyName>MediScribe.NET</AssemblyName>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <PlatformTarget>x64</PlatformTarget>
+    <Platforms>AnyCPU;x64</Platforms>
+    <ApplicationIcon>Resources\app.ico</ApplicationIcon>
+    
+    <!-- ビルド日時からバージョン番号を自動生成 (1.0.YYMM.DDHH 形式) -->
+    <!-- 例: 2025年12月10日 14時 → 1.0.2512.1014 -->
+    <BuildYear>$([System.DateTime]::Now.ToString('yy'))</BuildYear>
+    <BuildMonth>$([System.DateTime]::Now.ToString('MM'))</BuildMonth>
+    <BuildDay>$([System.DateTime]::Now.ToString('dd'))</BuildDay>
+    <BuildHour>$([System.DateTime]::Now.ToString('HH'))</BuildHour>
+    <VersionPrefix>1.0.$(BuildYear)$(BuildMonth).$(BuildDay)$(BuildHour)</VersionPrefix>
+    <AssemblyVersion>1.0.$(BuildYear)$(BuildMonth).$(BuildDay)$(BuildHour)</AssemblyVersion>
+    <FileVersion>1.0.$(BuildYear)$(BuildMonth).$(BuildDay)$(BuildHour)</FileVersion>
+    
+    <!-- アセンブリ情報 -->
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <GenerateAssemblyTitleAttribute>false</GenerateAssemblyTitleAttribute>
+    <GenerateAssemblyDescriptionAttribute>false</GenerateAssemblyDescriptionAttribute>
+    <GenerateAssemblyConfigurationAttribute>false</GenerateAssemblyConfigurationAttribute>
+    <GenerateAssemblyCompanyAttribute>false</GenerateAssemblyCompanyAttribute>
+    <GenerateAssemblyProductAttribute>false</GenerateAssemblyProductAttribute>
+    <GenerateAssemblyCopyrightAttribute>false</GenerateAssemblyCopyrightAttribute>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Resources\app.ico" />
+  </ItemGroup>
+
+  <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <DefineConstants>TRACE</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Bcl.AsyncInterfaces" Version="10.0.0" />
+    <PackageReference Include="Microsoft.Extensions.AI.Abstractions" Version="10.0.0" />
+    <PackageReference Include="NAudio" Version="2.2.1" />
+    <PackageReference Include="System.Text.Json" Version="10.0.0" />
+    <PackageReference Include="Whisper.net" Version="1.9.0" />
+    <!-- Whisper.net ランタイム (win-x64 対応) -->
+    <PackageReference Include="Whisper.net.Runtime" Version="1.9.0" />
+    <PackageReference Include="Whisper.net.Runtime.Cuda.Windows" Version="1.9.0" />
+    <PackageReference Include="Whisper.net.Runtime.Vulkan" Version="1.9.0" />
+    <PackageReference Include="Whisper.net.Runtime.OpenVino" Version="1.9.0" />
+  </ItemGroup>
+
+  <!-- System.Management 参照 (GPU 検出用) -->
+  <ItemGroup>
+    <Reference Include="System.Management" />
+  </ItemGroup>
+
+  <!-- ビルド後に不要なランタイム（Linux/macOS向け）を削除してインストーラーサイズを削減 (Release ビルドのみ) -->
+  <Target Name="RemoveUnusedRuntimes" AfterTargets="Build" Condition="'$(Configuration)' == 'Release'">
+    <Exec Command="rd /s /q &quot;$(OutputPath)runtimes\linux-arm&quot;" IgnoreExitCode="true" ContinueOnError="true" Condition="Exists('$(OutputPath)runtimes\linux-arm')" />
+    <Exec Command="rd /s /q &quot;$(OutputPath)runtimes\linux-arm64&quot;" IgnoreExitCode="true" ContinueOnError="true" Condition="Exists('$(OutputPath)runtimes\linux-arm64')" />
+    <Exec Command="rd /s /q &quot;$(OutputPath)runtimes\linux-x64&quot;" IgnoreExitCode="true" ContinueOnError="true" Condition="Exists('$(OutputPath)runtimes\linux-x64')" />
+    <Exec Command="rd /s /q &quot;$(OutputPath)runtimes\macos-arm64&quot;" IgnoreExitCode="true" ContinueOnError="true" Condition="Exists('$(OutputPath)runtimes\macos-arm64')" />
+    <Exec Command="rd /s /q &quot;$(OutputPath)runtimes\macos-x64&quot;" IgnoreExitCode="true" ContinueOnError="true" Condition="Exists('$(OutputPath)runtimes\macos-x64')" />
+    <Exec Command="rd /s /q &quot;$(OutputPath)runtimes\osx-arm64&quot;" IgnoreExitCode="true" ContinueOnError="true" Condition="Exists('$(OutputPath)runtimes\osx-arm64')" />
+    <Exec Command="rd /s /q &quot;$(OutputPath)runtimes\osx-x64&quot;" IgnoreExitCode="true" ContinueOnError="true" Condition="Exists('$(OutputPath)runtimes\osx-x64')" />
+    <Exec Command="rd /s /q &quot;$(OutputPath)runtimes\win-x86&quot;" IgnoreExitCode="true" ContinueOnError="true" Condition="Exists('$(OutputPath)runtimes\win-x86')" />
+    <Exec Command="rd /s /q &quot;$(OutputPath)runtimes\win-arm64&quot;" IgnoreExitCode="true" ContinueOnError="true" Condition="Exists('$(OutputPath)runtimes\win-arm64')" />
+    <!-- OpenVINO/Vulkan 内の Linux 向けサブフォルダも削除 -->
+    <Exec Command="rd /s /q &quot;$(OutputPath)runtimes\openvino\linux-x64&quot;" IgnoreExitCode="true" ContinueOnError="true" Condition="Exists('$(OutputPath)runtimes\openvino\linux-x64')" />
+    <Exec Command="rd /s /q &quot;$(OutputPath)runtimes\vulkan\linux-x64&quot;" IgnoreExitCode="true" ContinueOnError="true" Condition="Exists('$(OutputPath)runtimes\vulkan\linux-x64')" />
+    <Message Importance="high" Text="Cleaned up unused runtime folders (linux, macos, win-x86, win-arm64)" />
+  </Target>
+
+</Project>
