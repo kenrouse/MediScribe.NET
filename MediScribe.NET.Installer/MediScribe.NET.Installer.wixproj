@@ -1,0 +1,44 @@
+<Project Sdk="WixToolset.Sdk/6.0.2">
+  
+  <PropertyGroup>
+    <OutputName>MediScribeNETSetup</OutputName>
+    <OutputType>Package</OutputType>
+    <Platform>x64</Platform>
+    <DefaultLanguage>ja-JP</DefaultLanguage>
+    
+    <!-- ビルド日時からバージョン番号を自動生成 (1.0.YYMM.DDHH 形式) -->
+    <!-- 例: 2025年12月9日 14時 → 1.0.2512.0914 -->
+    <BuildYear>$([System.DateTime]::Now.ToString('yy'))</BuildYear>
+    <BuildMonth>$([System.DateTime]::Now.ToString('MM'))</BuildMonth>
+    <BuildDay>$([System.DateTime]::Now.ToString('dd'))</BuildDay>
+    <BuildHour>$([System.DateTime]::Now.ToString('HH'))</BuildHour>
+    <ProductVersion>1.0.$(BuildYear)$(BuildMonth).$(BuildDay)$(BuildHour)</ProductVersion>
+  </PropertyGroup>
+
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|x64' ">
+    <DefineConstants>Debug;ProductVersion=$(ProductVersion);SourceDir=..\MediScribe.NET\bin\Debug\net48;CompressionLevel=none</DefineConstants>
+    <!-- perUser インストールでの ICE 警告/エラーを抑制 -->
+    <SuppressIces>ICE03;ICE38;ICE61;ICE64;ICE69;ICE91</SuppressIces>
+  </PropertyGroup>
+
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|x64' ">
+    <DefineConstants>Release;ProductVersion=$(ProductVersion);SourceDir=..\MediScribe.NET\bin\Release\net48;CompressionLevel=medium</DefineConstants>
+    <!-- perUser インストールでの ICE 警告/エラーを抑制 -->
+    <SuppressIces>ICE03;ICE38;ICE61;ICE64;ICE69;ICE91</SuppressIces>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="License.rtf" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="WixToolset.NetFx.wixext" Version="6.0.2" />
+    <PackageReference Include="WixToolset.UI.wixext" Version="6.0.2" />
+    <PackageReference Include="WixToolset.Util.wixext" Version="6.0.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\MediScribe.NET\MediScribe.NET.csproj" />
+  </ItemGroup>
+
+</Project>

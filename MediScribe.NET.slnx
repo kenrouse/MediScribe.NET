@@ -1,0 +1,18 @@
+<Solution>
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="x64" />
+  </Configurations>
+  <Project Path="MediScribe.NET.Bundle/MediScribe.NET.Bundle.wixproj" Id="6f0e8c2b-8a6d-4e15-b2f7-6d246c0b4f9a">
+    <BuildDependency Project="MediScribe.NET.Installer/MediScribe.NET.Installer.wixproj" />
+    <BuildDependency Project="MediScribe.NET/MediScribe.NET.csproj" />
+    <Platform Project="x64" />
+    <Build />
+  </Project>
+  <Project Path="MediScribe.NET.Installer/MediScribe.NET.Installer.wixproj" Id="0f893bda-2444-4708-b7c8-1c010a4e4bde">
+    <BuildDependency Project="MediScribe.NET/MediScribe.NET.csproj" />
+    <Platform Project="x64" />
+    <Build />
+  </Project>
+  <Project Path="MediScribe.NET/MediScribe.NET.csproj" Id="d5c79dd8-b669-449a-b4ad-0d0413bf0bcc" />
+</Solution>

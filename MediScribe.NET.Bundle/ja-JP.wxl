@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WixLocalization xmlns="http://wixtoolset.org/schemas/v4/wxl" Culture="ja-JP" Language="1041" Codepage="932">
+
+  <!-- Bootstrapper Application の日本語テキスト -->
+  <String Id="Caption" Value="[WixBundleName] セットアップ" />
+  <String Id="Title" Value="[WixBundleName] セットアップ" />
+  <String Id="ConfirmCancelMessage" Value="インストールをキャンセルしますか？" />
+  
+  <!-- ウェルカムページ -->
+  <String Id="InstallHeader" Value="ようこそ" />
+  <String Id="InstallMessage" Value="セットアップは、[WixBundleName] をコンピューターにインストールします。&#xD;&#xA;&#xD;&#xA;続行するには、[インストール] をクリックしてください。" />
+  <String Id="InstallVersion" Value="バージョン [WixBundleVersion]" />
+  
+  <!-- ボタン -->
+  <String Id="InstallButton" Value="インストール(&amp;I)" />
+  <String Id="InstallAcceptCheckbox" Value="使用許諾契約書に同意します(&amp;A)" />
+  <String Id="InstallOptionsButton" Value="オプション(&amp;O)" />
+  <String Id="CloseButton" Value="閉じる(&amp;C)" />
+  <String Id="CancelButton" Value="キャンセル" />
+  
+  <!-- 進行状況ページ -->
+  <String Id="ProgressHeader" Value="インストール中" />
+  <String Id="ProgressLabel" Value="処理中: [WixBundlePackageName]" />
+  <String Id="OverallProgressPackageText" Value="初期化中..." />
+  <String Id="CacheProgressPackageText" Value="キャッシュ中: [1]" />
+  <String Id="ExecuteProgressPackageText" Value="インストール中: [1]" />
+  
+  <!-- 変更ページ -->
+  <String Id="ModifyHeader" Value="[WixBundleName] のセットアップを変更" />
+  <String Id="ModifyMessage" Value="以下のオプションから選択してください。" />
+  <String Id="RepairButton" Value="修復(&amp;E)" />
+  <String Id="UninstallButton" Value="アンインストール(&amp;U)" />
+  
+  <!-- 成功ページ -->
+  <String Id="SuccessHeader" Value="セットアップが完了しました" />
+  <String Id="SuccessInstallHeader" Value="インストールが正常に完了しました" />
+  <String Id="SuccessRepairHeader" Value="修復が正常に完了しました" />
+  <String Id="SuccessUninstallHeader" Value="アンインストールが正常に完了しました" />
+  <String Id="SuccessRestartText" Value="変更を有効にするにはコンピューターを再起動する必要があります。" />
+  <String Id="SuccessRestartButton" Value="再起動(&amp;R)" />
+  <String Id="SuccessLaunchButton" Value="[WixBundleName] を起動(&amp;L)" />
+  
+  <!-- 失敗ページ -->
+  <String Id="FailureHeader" Value="セットアップに失敗しました" />
+  <String Id="FailureInstallHeader" Value="セットアップに失敗しました" />
+  <String Id="FailureRepairHeader" Value="修復に失敗しました" />
+  <String Id="FailureUninstallHeader" Value="アンインストールに失敗しました" />
+  <String Id="FailureHyperlinkLogText" Value="詳細については、&lt;a href=&quot;#&quot;&gt;ログ&lt;/a&gt;を参照してください。" />
+  <String Id="FailureRestartText" Value="変更を有効にするにはコンピューターを再起動する必要があります。" />
+  <String Id="FailureRestartButton" Value="再起動(&amp;R)" />
+
+  <!-- オプションページ -->
+  <String Id="OptionsHeader" Value="セットアップ オプション" />
+  <String Id="OptionsBrowseButton" Value="参照..." />
+  <String Id="OptionsOkButton" Value="OK" />
+  <String Id="OptionsCancelButton" Value="キャンセル" />
+
+  <!-- ファイル使用中 -->
+  <String Id="FilesInUseHeader" Value="使用中のファイル" />
+  <String Id="FilesInUseLabel" Value="以下のアプリケーションが、更新が必要なファイルを使用しています。続行する前にこれらのアプリケーションを閉じるか、[無視] をクリックして続行してください（再起動が必要になる場合があります）。" />
+  <String Id="FilesInUseCloseRadioButton" Value="ファイルを使用しているアプリケーションを自動的に閉じ、再起動する(&amp;C)" />
+  <String Id="FilesInUseDontCloseRadioButton" Value="アプリケーションを閉じない（再起動が必要になる場合があります）(&amp;D)" />
+
+</WixLocalization>

@@ -1,0 +1,125 @@
+<Window x:Class="MediScribe.NET.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="設定" 
+        Width="500" Height="500"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False">
+    
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        
+        <TabControl Grid.Row="0">
+            <!-- 基本設定タブ -->
+            <TabItem Header="基本設定">
+                <StackPanel Margin="15">
+                    <!-- ログ自動スクロール設定 -->
+                    <GroupBox Header="ログ設定" Margin="0,0,0,15">
+                        <StackPanel Margin="10">
+                            <CheckBox x:Name="LogAutoScrollCheckBox"
+                                      Content="ログ自動スクロールを有効にする"
+                                      FontSize="14"/>
+                        </StackPanel>
+                    </GroupBox>
+                    
+                    <!-- ホットキー設定 -->
+                    <GroupBox Header="ホットキー設定" Margin="0,0,0,15">
+                        <StackPanel Margin="10">
+                            <TextBlock Text="音声入力を開始するホットキー:" Margin="0,0,0,8"/>
+                            <ComboBox x:Name="HotkeyComboBox" Width="200" HorizontalAlignment="Left">
+                                <ComboBoxItem Content="Shift キー" Tag="Shift"/>
+                                <ComboBoxItem Content="Pause/Break キー" Tag="Pause"/>
+                                <ComboBoxItem Content="ScrollLock キー" Tag="ScrollLock"/>
+                            </ComboBox>
+                            <TextBlock Text="※ 選択したキーを押している間、音声入力が行われます" 
+                                       FontSize="11" 
+                                       Foreground="#666" 
+                                       Margin="0,8,0,0"
+                                       TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </GroupBox>
+                    
+                    <!-- ランタイム設定 -->
+                    <GroupBox Header="Whisper ランタイム">
+                        <StackPanel Margin="10">
+                            <TextBlock Text="優先するランタイム:" Margin="0,0,0,8"/>
+                            <ComboBox x:Name="RuntimeComboBox" Width="200" HorizontalAlignment="Left">
+                                <ComboBoxItem Content="自動 (Auto)" Tag="auto"/>
+                                <ComboBoxItem Content="CUDA (NVIDIA GPU)" Tag="cuda"/>
+                                <ComboBoxItem Content="Vulkan (GPU)" Tag="vulkan"/>
+                                <ComboBoxItem Content="OpenVINO (Intel)" Tag="openvino"/>
+                                <ComboBoxItem Content="CPU" Tag="cpu"/>
+                            </ComboBox>
+                            <TextBlock Text="※ 変更後はモデルの再ロードが必要です" 
+                                       FontSize="11" 
+                                       Foreground="#666" 
+                                       Margin="0,8,0,0"
+                                       TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </GroupBox>
+                </StackPanel>
+            </TabItem>
+            
+            <!-- モデル管理タブ -->
+            <TabItem Header="モデル管理">
+                <Grid Margin="15">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    
+                    <TextBlock Grid.Row="0" Text="インストール済みモデル" FontWeight="SemiBold" Margin="0,0,0,10"/>
+                    
+                    <!-- モデル一覧 -->
+                    <ListBox x:Name="ModelListBox" Grid.Row="1" Margin="0,0,0,10">
+                        <ListBox.Resources>
+                            <BooleanToVisibilityConverter x:Key="BoolToVisibility"/>
+                        </ListBox.Resources>
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="5">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock Text="{Binding DisplayName}" FontWeight="SemiBold"/>
+                                        <TextBlock Text="{Binding FileName}" FontSize="11" Foreground="#666"/>
+                                    </StackPanel>
+                                    <TextBlock Grid.Column="1" Text="{Binding SizeText}" 
+                                               VerticalAlignment="Center" Margin="10,0" Foreground="#888"/>
+                                    <Button Grid.Column="2" Content="削除" 
+                                            Tag="{Binding}" Click="DeleteModelButton_Click"
+                                            Visibility="{Binding CanDelete, Converter={StaticResource BoolToVisibility}}"
+                                            Padding="8,2"/>
+                                </Grid>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                    
+                    <!-- モデル追加ボタン -->
+                    <StackPanel Grid.Row="2" Orientation="Horizontal">
+                        <Button x:Name="AddModelFromFileButton" Content="ファイルから追加..." 
+                                Click="AddModelFromFileButton_Click" Padding="10,5" Margin="0,0,10,0"/>
+                        <Button x:Name="AddModelFromUrlButton" Content="URLから追加..." 
+                                Click="AddModelFromUrlButton_Click" Padding="10,5" Margin="0,0,10,0"/>
+                        <Button x:Name="OpenModelFolderButton" Content="フォルダを開く" 
+                                Click="OpenModelFolderButton_Click" Padding="10,5"/>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+        </TabControl>
+        
+        <!-- ボタン -->
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+            <Button x:Name="OkButton" Content="OK" Width="80" Margin="0,0,10,0" Click="OkButton_Click"/>
+            <Button x:Name="CancelButton" Content="キャンセル" Width="80" Click="CancelButton_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
