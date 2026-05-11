@@ -1,0 +1,69 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <RootNamespace>MediScribe.NET</RootNamespace>
+    <AssemblyName>MediScribe.NET</AssemblyName>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <PlatformTarget>x64</PlatformTarget>
+    <Platforms>AnyCPU;x64</Platforms>
+    <LangVersion>latest</LangVersion>
+    <ApplicationIcon>Resources\app.ico</ApplicationIcon>
+    
+    <!-- ビルド日時からバージョン番号を自動生成 (YYYY.MMDD.HHMM.SSFF 形式) -->
+    <!-- 例: 2026年5月7日 14:23:45.67 → 2026.0507.1423.4567 -->
+    <!-- ビルドのたびに必ず増加する。SS=秒(00-59), FF=1/100秒(00-99) -->
+    <BuildTimestamp>$([System.DateTime]::Now.ToString('yyyy.MMdd.HHmm.ssff'))</BuildTimestamp>
+    <VersionPrefix>$(BuildTimestamp)</VersionPrefix>
+    <AssemblyVersion>$(BuildTimestamp)</AssemblyVersion>
+    <FileVersion>$(BuildTimestamp)</FileVersion>
+    
+    <!-- アセンブリ情報 -->
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <GenerateAssemblyTitleAttribute>false</GenerateAssemblyTitleAttribute>
+    <GenerateAssemblyDescriptionAttribute>false</GenerateAssemblyDescriptionAttribute>
+    <GenerateAssemblyConfigurationAttribute>false</GenerateAssemblyConfigurationAttribute>
+    <GenerateAssemblyCompanyAttribute>false</GenerateAssemblyCompanyAttribute>
+    <GenerateAssemblyProductAttribute>false</GenerateAssemblyProductAttribute>
+    <GenerateAssemblyCopyrightAttribute>false</GenerateAssemblyCopyrightAttribute>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Resources\app.ico" />
+  </ItemGroup>
+
+  <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <DefineConstants>TRACE</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="NAudio" Version="2.2.1" />
+    <PackageReference Include="System.Text.Json" Version="10.0.0" />
+    <PackageReference Include="Vosk" Version="0.3.38" />
+    <!-- Next-gen Kaldi (k2/sherpa) ベースの ReazonSpeech-k2-v2 等を扱うための ONNX Runtime ラッパ -->
+    <PackageReference Include="org.k2fsa.sherpa.onnx" Version="1.13.0" />
+    <PackageReference Include="org.k2fsa.sherpa.onnx.runtime.win-x64" Version="1.13.0" />
+    <!-- sherpa-onnx 配布形式 (.tar.bz2) を展開するため -->
+    <PackageReference Include="SharpCompress" Version="0.48.0" />
+    <!-- Whisper.net (性能比較用、CPU/CUDA/Vulkan ランタイム同梱) -->
+    <PackageReference Include="Whisper.net" Version="1.9.0" />
+    <PackageReference Include="Whisper.net.Runtime" Version="1.9.0" />
+  </ItemGroup>
+
+  <!-- System.Net.Http 参照 (モデルダウンロード用) -->
+  <ItemGroup>
+    <Reference Include="System.Net.Http" />
+  </ItemGroup>
+
+</Project>

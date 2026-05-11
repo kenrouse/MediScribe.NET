@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs" 
+     xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui"
+     xmlns:netfx="http://wixtoolset.org/schemas/v4/wxs/netfx">
+
+  <!-- ProductVersion, SourceDir は wixproj から渡される -->
+  <?define ProductName="MediScribe.NET" ?>
+  <?define Manufacturer="MediScribe.NET" ?>
+  <?define UpgradeCode="BC0D227A-B52A-4EDD-9C18-DFF62167007F" ?>
+
+  <Package 
+    Name="$(var.ProductName)" 
+    Language="1041" 
+    Version="$(var.ProductVersion)" 
+    Manufacturer="$(var.Manufacturer)" 
+    UpgradeCode="$(var.UpgradeCode)" 
+    Codepage="932"
+    InstallerVersion="500"
+    Compressed="yes"
+    Scope="perUser">
+
+    <SummaryInformation 
+      Description="医療音声文字起こしアプリケーション" 
+      Manufacturer="$(var.Manufacturer)"
+      Keywords="Installer,Medical,Transcription" />
+
+    <!-- .NET Framework 4.8 チェック -->
+    <PropertyRef Id="WIX_IS_NETFRAMEWORK_48_OR_LATER_INSTALLED" />
+    
+    <Launch 
+      Condition="WIX_IS_NETFRAMEWORK_48_OR_LATER_INSTALLED" 
+      Message="このアプリケーションには .NET Framework 4.8 が必要です。インストールしてから再実行してください。" />
+
+    <!-- アップグレード設定 -->
+    <MajorUpgrade 
+      DowngradeErrorMessage="より新しいバージョンが既にインストールされています。" 
+      AllowSameVersionUpgrades="yes"
+      Schedule="afterInstallInitialize" />
+    
+    <!-- メディア設定 (CompressionLevel は wixproj から渡される: Debug=none, Release=high) -->
+    <MediaTemplate 
+      EmbedCab="yes" 
+      CompressionLevel="$(var.CompressionLevel)" />
+
+    <!-- アプリケーションアイコン -->
+    <Icon Id="AppIcon.ico" SourceFile="..\MediScribe.NET\Resources\app.ico" />
+    <Property Id="ARPPRODUCTICON" Value="AppIcon.ico" />
+
+    <!-- 日本語 UI 設定 -->
+    <ui:WixUI Id="WixUI_InstallDir" />
+    <UIRef Id="WixUI_ErrorProgressText" />
+    <Property Id="WIXUI_INSTALLDIR" Value="INSTALLFOLDER" />
+
+    <!-- ライセンス -->
+    <WixVariable Id="WixUILicenseRtf" Value="License.rtf" />
+
+    <!-- ディレクトリ構造 (perUser: LocalAppDataFolder) -->
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="ManufacturerFolder" Name="$(var.Manufacturer)">
+        <Directory Id="INSTALLFOLDER" Name="$(var.ProductName)">
+        </Directory>
+      </Directory>
+    </StandardDirectory>
+
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="ApplicationProgramsFolder" Name="$(var.ProductName)" />
+    </StandardDirectory>
+
+    <StandardDirectory Id="DesktopFolder" />
+
+    <!-- メインアプリケーション -->
+    <ComponentGroup Id="ProductComponents" Directory="INSTALLFOLDER">
+      
+      <Component Id="MainApplication" Guid="A1B2C3D4-E5F6-7890-ABCD-EF1234567890" Bitness="always64">
+        <File Id="MediScribeNET.exe" Source="$(var.SourceDir)\MediScribe.NET.exe" KeyPath="yes" />
+        <File Id="MediScribeNET.exe.config" Source="$(var.SourceDir)\MediScribe.NET.exe.config" />
+        <File Id="MediScribeNET.pdb" Source="$(var.SourceDir)\MediScribe.NET.pdb" />
+      </Component>
+
+      <Component Id="Dependencies" Guid="B2C3D4E5-F6A7-8901-BCDE-F23456789012" Bitness="always64">
+        <File Id="Vosk.dll" Source="$(var.SourceDir)\Vosk.dll" KeyPath="yes" />
+        <File Id="libvosk.dll" Source="$(var.SourceDir)\libvosk.dll" />
+        <File Id="libgcc_s_seh_1.dll" Source="$(var.SourceDir)\libgcc_s_seh-1.dll" />
+        <File Id="libstdcpp_6.dll" Source="$(var.SourceDir)\libstdc++-6.dll" />
+        <File Id="libwinpthread_1.dll" Source="$(var.SourceDir)\libwinpthread-1.dll" />
+        <File Id="Microsoft.Bcl.AsyncInterfaces.dll" Source="$(var.SourceDir)\Microsoft.Bcl.AsyncInterfaces.dll" />
+        <File Id="Microsoft.Win32.Registry.dll" Source="$(var.SourceDir)\Microsoft.Win32.Registry.dll" />
+        <File Id="NAudio.dll" Source="$(var.SourceDir)\NAudio.dll" />
+        <File Id="NAudio.Asio.dll" Source="$(var.SourceDir)\NAudio.Asio.dll" />
+        <File Id="NAudio.Core.dll" Source="$(var.SourceDir)\NAudio.Core.dll" />
+        <File Id="NAudio.Midi.dll" Source="$(var.SourceDir)\NAudio.Midi.dll" />
+        <File Id="NAudio.Wasapi.dll" Source="$(var.SourceDir)\NAudio.Wasapi.dll" />
+        <File Id="NAudio.WinForms.dll" Source="$(var.SourceDir)\NAudio.WinForms.dll" />
+        <File Id="NAudio.WinMM.dll" Source="$(var.SourceDir)\NAudio.WinMM.dll" />
+      </Component>
+
+      <Component Id="SystemDependencies" Guid="C3D4E5F6-A7B8-9012-CDEF-345678901234" Bitness="always64">
+        <File Id="System.Buffers.dll" Source="$(var.SourceDir)\System.Buffers.dll" KeyPath="yes" />
+        <File Id="System.IO.Pipelines.dll" Source="$(var.SourceDir)\System.IO.Pipelines.dll" />
+        <File Id="System.Memory.dll" Source="$(var.SourceDir)\System.Memory.dll" />
+        <File Id="System.Numerics.Vectors.dll" Source="$(var.SourceDir)\System.Numerics.Vectors.dll" />
+        <File Id="System.Runtime.CompilerServices.Unsafe.dll" Source="$(var.SourceDir)\System.Runtime.CompilerServices.Unsafe.dll" />
+        <File Id="System.Security.AccessControl.dll" Source="$(var.SourceDir)\System.Security.AccessControl.dll" />
+        <File Id="System.Security.Principal.Windows.dll" Source="$(var.SourceDir)\System.Security.Principal.Windows.dll" />
+        <File Id="System.Text.Encodings.Web.dll" Source="$(var.SourceDir)\System.Text.Encodings.Web.dll" />
+        <File Id="System.Text.Json.dll" Source="$(var.SourceDir)\System.Text.Json.dll" />
+        <File Id="System.Threading.Tasks.Extensions.dll" Source="$(var.SourceDir)\System.Threading.Tasks.Extensions.dll" />
+      </Component>
+
+      <!-- sherpa-onnx (ReazonSpeech-k2-v2 等) およびアーカイブ展開 (SharpCompress) -->
+      <Component Id="SherpaOnnxDependencies" Guid="E5F6A7B8-C9D0-1234-EF01-567890123456" Bitness="always64">
+        <File Id="sherpa_onnx.dll" Source="$(var.SourceDir)\sherpa-onnx.dll" KeyPath="yes" />
+        <File Id="sherpa_onnx_c_api.dll" Source="$(var.SourceDir)\sherpa-onnx-c-api.dll" />
+        <File Id="onnxruntime.dll" Source="$(var.SourceDir)\onnxruntime.dll" />
+        <File Id="SharpCompress.dll" Source="$(var.SourceDir)\SharpCompress.dll" />
+      </Component>
+
+      <!-- Whisper.net (性能比較用) -->
+      <Component Id="WhisperManaged" Guid="F7A8B9C0-D1E2-3456-F012-789012345678" Bitness="always64">
+        <File Id="Whisper.net.dll" Source="$(var.SourceDir)\Whisper.net.dll" KeyPath="yes" />
+      </Component>
+
+      <Component Id="ReadmeFile" Guid="D4E5F6A7-B8C9-0123-DEF0-456789012345" Bitness="always64">
+        <File Id="readme.md" Source="..\readme.md" KeyPath="yes" />
+      </Component>
+
+    </ComponentGroup>
+
+    <!-- Whisper ネイティブランタイム (INSTALLFOLDER\runtimes\win-x64\) -->
+    <ComponentGroup Id="WhisperNativeComponents" Directory="INSTALLFOLDER">
+      <Component Id="WhisperNativeWinX64" Guid="A8B9C0D1-E2F3-4567-A012-890123456789" Bitness="always64" Subdirectory="runtimes\win-x64">
+        <File Id="whisper.dll" Source="$(var.SourceDir)\runtimes\win-x64\whisper.dll" KeyPath="yes" />
+        <File Id="ggml_whisper.dll" Source="$(var.SourceDir)\runtimes\win-x64\ggml-whisper.dll" />
+        <File Id="ggml_base_whisper.dll" Source="$(var.SourceDir)\runtimes\win-x64\ggml-base-whisper.dll" />
+        <File Id="ggml_cpu_whisper.dll" Source="$(var.SourceDir)\runtimes\win-x64\ggml-cpu-whisper.dll" />
+      </Component>
+    </ComponentGroup>
+
+    <!-- ショートカット -->
+    <ComponentGroup Id="ShortcutComponents" Directory="INSTALLFOLDER">
+      <Component Id="ApplicationShortcuts" Guid="F6A7B8C9-D0E1-2345-F012-678901234567" Bitness="always64">
+        
+        <Shortcut 
+          Id="StartMenuShortcut"
+          Directory="ApplicationProgramsFolder"
+          Name="$(var.ProductName)"
+          Description="医療音声文字起こしアプリケーション"
+          Target="[INSTALLFOLDER]MediScribe.NET.exe"
+          WorkingDirectory="INSTALLFOLDER"
+          Icon="AppIcon.ico" />
+        
+        <Shortcut 
+          Id="DesktopShortcut"
+          Directory="DesktopFolder"
+          Name="$(var.ProductName)"
+          Description="医療音声文字起こしアプリケーション"
+          Target="[INSTALLFOLDER]MediScribe.NET.exe"
+          WorkingDirectory="INSTALLFOLDER"
+          Icon="AppIcon.ico" />
+        
+        <RemoveFolder 
+          Id="RemoveApplicationProgramsFolder" 
+          Directory="ApplicationProgramsFolder" 
+          On="uninstall" />
+        
+        <RegistryValue 
+          Root="HKCU" 
+          Key="Software\$(var.Manufacturer)\$(var.ProductName)" 
+          Name="installed" 
+          Type="integer" 
+          Value="1" 
+          KeyPath="yes" />
+      </Component>
+    </ComponentGroup>
+
+    <!-- インストール機能 -->
+    <Feature 
+      Id="ProductFeature" 
+      Title="$(var.ProductName)" 
+      Level="1"
+      Description="MediScribe.NET メインアプリケーション"
+      Display="expand"
+      ConfigurableDirectory="INSTALLFOLDER">
+      
+      <ComponentGroupRef Id="ProductComponents" />
+      <ComponentGroupRef Id="WhisperNativeComponents" />
+      <ComponentGroupRef Id="ShortcutComponents" />
+    </Feature>
+
+  </Package>
+
+</Wix>

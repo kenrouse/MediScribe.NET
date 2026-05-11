@@ -1,0 +1,53 @@
+﻿<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs" 
+     xmlns:util="http://wixtoolset.org/schemas/v4/wxs/util"
+     xmlns:bal="http://wixtoolset.org/schemas/v4/wxs/bal">
+
+  <!-- Bundle definitions -->
+  <?define ProductName="MediScribe.NET" ?>
+  <?define Manufacturer="MediScribe.NET" ?>
+  <!-- BundleVersion は wixproj から渡される -->
+  <?define UpgradeCode="2D7A1B9F-4B2E-4A0A-B4E3-9E7D6D822AAA" ?>
+
+  <Bundle 
+    Name="$(var.ProductName) セットアップ" 
+    Version="$(var.BundleVersion)" 
+    Manufacturer="$(var.Manufacturer)" 
+    UpgradeCode="$(var.UpgradeCode)" 
+    IconSourceFile="..\MediScribe.NET\Resources\app.ico">
+
+    <!-- 日本語 Bootstrapper UI -->
+    <BootstrapperApplication>
+      <bal:WixStandardBootstrapperApplication 
+        Theme="rtfLicense" 
+        LocalizationFile="ja-JP.wxl"
+        LicenseFile="..\MediScribe.NET.Installer\License.rtf"
+        LogoFile="..\MediScribe.NET\Resources\app.ico" />
+    </BootstrapperApplication>
+
+    <!-- VC++ 2022 ランタイムの存在確認（すべての必要なDLLをチェック） -->
+    <util:FileSearch Id="VCRUNTIME140" Variable="VCRUNTIME140" Path="[SystemFolder]vcruntime140.dll" Result="exists" />
+    <util:FileSearch Id="MSVCP140" Variable="MSVCP140" Path="[SystemFolder]msvcp140.dll" Result="exists" />
+
+    <Chain>
+      <!-- VC++ 2022 Redistributable (x64)
+           ※ .NET Framework 4.8 は Windows 10 1903 以降に標準搭載のため同梱不要
+           Permanent=yes でアンインストール引数不要
+           DetectCondition: vcruntime140.dll と msvcp140.dll の両方が存在する場合のみスキップ -->
+      <ExePackage 
+        Id="VcRedist2022" 
+        Name="Microsoft Visual C++ 2022 Redistributable (x64)" 
+        SourceFile="Dependencies\vc_redist.x64.exe" 
+        Compressed="yes" 
+        Cache="remove" 
+        PerMachine="yes" 
+        Vital="yes" 
+        Permanent="yes"
+        DetectCondition="VCRUNTIME140 AND MSVCP140" 
+        InstallArguments="/install /quiet /norestart" />
+
+      <!-- メイン MSI -->
+      <MsiPackage Id="AppMsi" SourceFile="..\MediScribe.NET.Installer\bin\x64\Release\ja-JP\MediScribeNETSetup.msi" Visible="yes" Vital="yes" />
+    </Chain>
+
+  </Bundle>
+</Wix>

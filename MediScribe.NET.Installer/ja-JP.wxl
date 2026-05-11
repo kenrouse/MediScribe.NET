@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WixLocalization Culture="ja-JP" xmlns="http://wixtoolset.org/schemas/v4/wxl">
+  
+  <!-- ウィザードダイアログのタイトル -->
+  <String Id="WelcomeDlgTitle" Value="{\WixUI_Font_Title}[ProductName] セットアップウィザードへようこそ" />
+  <String Id="WelcomeDlgDescription" Value="セットアップウィザードは [ProductName] をコンピューターにインストールします。続行するには [次へ] をクリックしてください。" />
+  
+  <!-- ライセンス -->
+  <String Id="LicenseAgreementDlgTitle" Value="{\WixUI_Font_Title}使用許諾契約書" />
+  <String Id="LicenseAgreementDlgDescription" Value="インストールを続行する前に、使用許諾契約書をお読みください。" />
+  <String Id="LicenseAcceptedCheckboxText" Value="使用許諾契約書の条項に同意します(&amp;A)" />
+  
+  <!-- インストール先 -->
+  <String Id="InstallDirDlgTitle" Value="{\WixUI_Font_Title}インストール先フォルダー" />
+  <String Id="InstallDirDlgDescription" Value="[ProductName] を以下のフォルダーにインストールします。" />
+  <String Id="InstallDirDlgFolderLabel" Value="フォルダー:" />
+  <String Id="InstallDirDlgChange" Value="変更(&amp;C)..." />
+  
+  <!-- インストール準備完了 -->
+  <String Id="VerifyReadyDlgTitle" Value="{\WixUI_Font_Title}インストールの準備完了" />
+  <String Id="VerifyReadyDlgInstallTitle" Value="[ProductName] をインストールする準備ができました" />
+  <String Id="VerifyReadyDlgInstallText" Value="インストールを開始するには [インストール] をクリックしてください。設定を変更するには [戻る] をクリックしてください。" />
+  
+  <!-- 進行状況 -->
+  <String Id="ProgressDlgTitle" Value="{\WixUI_Font_Title}インストール中" />
+  <String Id="ProgressDlgTitleInstalling" Value="[ProductName] をインストールしています" />
+  <String Id="ProgressDlgText" Value="セットアップウィザードは [ProductName] をインストールしています。しばらくお待ちください。" />
+  
+  <!-- 完了 -->
+  <String Id="ExitDlgTitle" Value="{\WixUI_Font_Title}[ProductName] セットアップウィザードの完了" />
+  <String Id="ExitDlgDescription" Value="[ProductName] のインストールが完了しました。" />
+  <String Id="ExitDlgText" Value="セットアップウィザードを終了するには [完了] をクリックしてください。" />
+  
+  <!-- ボタン -->
+  <String Id="WixUIBack" Value="戻る(&amp;B)" />
+  <String Id="WixUINext" Value="次へ(&amp;N)" />
+  <String Id="WixUICancel" Value="キャンセル" />
+  <String Id="WixUIInstall" Value="インストール(&amp;I)" />
+  <String Id="WixUIFinish" Value="完了(&amp;F)" />
+  <String Id="WixUIBrowse" Value="参照(&amp;R)..." />
+  
+  <!-- キャンセル確認 -->
+  <String Id="CancelDlg" Value="[ProductName] のインストールは完了していません。今終了すると、プログラムはインストールされません。セットアップウィザードを終了しますか？" />
+  <String Id="CancelDlgYes" Value="はい(&amp;Y)" />
+  <String Id="CancelDlgNo" Value="いいえ(&amp;N)" />
+  
+  <!-- エラーメッセージ -->
+  <String Id="Error" Value="エラー" />
+  <String Id="ErrorDlgTitle" Value="{\WixUI_Font_Title}インストーラーの情報" />
+  <String Id="ErrorDlgOk" Value="OK" />
+  
+  <!-- ディスク容量 -->
+  <String Id="OutOfDiskSpace" Value="ディスク容量が不足しています" />
+  <String Id="OutOfRbDiskSpace" Value="インストールを完了するにはディスク容量が不足しています。ロールバックを無効にして続行しますか？" />
+  
+  <!-- ファイル使用中 -->
+  <String Id="FilesInUse" Value="以下のアプリケーションが更新する必要のあるファイルを使用しています。" />
+  <String Id="FilesInUseTitle" Value="使用中のファイル" />
+  
+  <!-- 保守モード -->
+  <String Id="MaintenanceTypeDlgTitle" Value="{\WixUI_Font_Title}プログラムのメンテナンス" />
+  <String Id="MaintenanceTypeDlgDescription" Value="プログラムの変更、修復、または削除を選択してください。" />
+  <String Id="MaintenanceTypeDlgRemoveButton" Value="削除(&amp;R)" />
+  <String Id="MaintenanceTypeDlgRemoveText" Value="コンピューターから [ProductName] を削除します。" />
+  
+  <!-- アンインストール確認 -->
+  <String Id="RemoveDlgTitle" Value="{\WixUI_Font_Title}[ProductName] の削除" />
+  <String Id="RemoveDlgDescription" Value="[削除] をクリックして [ProductName] をコンピューターから削除します。" />
+  <String Id="RemoveDlgRemove" Value="削除(&amp;R)" />
+
+</WixLocalization>

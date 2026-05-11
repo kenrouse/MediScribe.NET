@@ -1,0 +1,41 @@
+<Project Sdk="WixToolset.Sdk/6.0.2">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Release</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">x64</Platform>
+    <OutputName>MediScribe.NET.Setup</OutputName>
+    <OutputType>Bundle</OutputType>
+    <DefaultLanguage>ja-JP</DefaultLanguage>
+
+    <!-- MSI/Bundle 仕様準拠のバージョン番号 (YY.M.MinuteOfMonth.SSFF) -->
+    <BuildYY>$([System.DateTime]::Now.ToString('yy'))</BuildYY>
+    <BuildMonth>$([System.DateTime]::Now.Month)</BuildMonth>
+    <_BuildDay>$([System.DateTime]::Now.Day)</_BuildDay>
+    <_BuildHour>$([System.DateTime]::Now.Hour)</_BuildHour>
+    <_BuildMinute>$([System.DateTime]::Now.Minute)</_BuildMinute>
+    <_DayPart>$([MSBuild]::Multiply($([MSBuild]::Subtract($(_BuildDay), 1)), 1440))</_DayPart>
+    <_HourPart>$([MSBuild]::Multiply($(_BuildHour), 60))</_HourPart>
+    <BuildMinuteOfMonth>$([MSBuild]::Add($([MSBuild]::Add($(_DayPart), $(_HourPart))), $(_BuildMinute)))</BuildMinuteOfMonth>
+    <BuildSSFF>$([System.DateTime]::Now.ToString('ssff'))</BuildSSFF>
+    <BundleVersion>$(BuildYY).$(BuildMonth).$(BuildMinuteOfMonth).$(BuildSSFF)</BundleVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|x64' ">
+    <OutputPath>bin\Release\</OutputPath>
+    <IntermediateOutputPath>obj\Release\</IntermediateOutputPath>
+    <DefineConstants>BundleVersion=$(BundleVersion)</DefineConstants>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|x64' ">
+    <OutputPath>bin\Debug\</OutputPath>
+    <IntermediateOutputPath>obj\Debug\</IntermediateOutputPath>
+    <DefineConstants>BundleVersion=$(BundleVersion)</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="WixToolset.NetFx.wixext" Version="6.0.2" />
+    <PackageReference Include="WixToolset.Util.wixext" Version="6.0.2" />
+    <PackageReference Include="WixToolset.BootstrapperApplications.wixext" Version="6.0.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\MediScribe.NET.Installer\MediScribe.NET.Installer.wixproj" />
+  </ItemGroup>
+
+</Project>
